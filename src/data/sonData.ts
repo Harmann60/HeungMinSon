@@ -4,33 +4,52 @@ const gold = 'https://www.tottenhamhotspur.com/news/983012/its-gold-for-sonny'
 
 export const careerChapters = [
   {
-    club: 'Hamburger SV', years: '2010–13', image: 'hamburg', position: '50% 22%',
+    club: 'Hamburger SV', short: 'Hamburg', years: '2010–2013',
+    thumb: 'hamburg', focus: '50% 17%', image: 'northern-derby', position: '50% 4%',
+    alt: 'Son challenging Eljero Elia in the northern German derby',
     story: 'Son left South Korea for Hamburg at 16. Two years later, on his Bundesliga debut in Cologne, he lifted the ball over the keeper and scored.',
-    source: bundesliga, link: 'Bundesliga profile',
+    competition: 'Bundesliga', matches: 73, goals: 20, source: bundesliga,
   },
   {
-    club: 'Bayer Leverkusen', years: '2013–15', image: 'leverkusen-2014', position: '50% 18%',
-    story: 'His first Bundesliga hat-trick came against his old teammates from Hamburg. Across his two German clubs he scored 41 goals in 135 league games.',
-    source: bundesliga, link: 'Bundesliga profile',
+    club: 'Bayer Leverkusen', short: 'Leverkusen', years: '2013–2015',
+    thumb: 'leverkusen-2014', focus: '50% 17%', image: 'leverkusen-shot', position: '40% 45%',
+    alt: 'Son striking the ball in Bayer Leverkusen’s black and red shirt',
+    story: 'In November 2013, Son faced Hamburg for the first time since leaving the club. He scored twice in the opening 16 minutes and completed his first Bundesliga hat-trick after the break.',
+    competition: 'Bundesliga', matches: 62, goals: 21, source: bundesliga,
   },
   {
-    club: 'Tottenham Hotspur', years: '2015–25', image: 'spurs-away', position: '50% 30%',
-    story: 'Ten seasons, 454 appearances and 173 goals in a Spurs shirt. In May 2025, Son lifted the Europa League trophy as captain in Bilbao.',
-    source: spurs, link: 'Spurs profile',
+    club: 'Tottenham Hotspur', short: 'Spurs', years: '2015–2025',
+    thumb: 'spurs-away', focus: '50% 16%', image: 'moscow', position: '50% 6%',
+    alt: 'Son playing for Tottenham in the Champions League in Moscow',
+    story: 'Son shared the Golden Boot with Mohamed Salah in 2022. Three seasons later, he walked up to the podium in Bilbao as captain and lifted the Europa League trophy.',
+    competition: 'Premier League', matches: 333, goals: 127,
+    source: 'https://www.premierleague.com/en/players/85971/son-heung-min/overview',
   },
   {
-    club: 'Los Angeles FC', years: 'From 2025', image: 'lafc-174', position: '50% 40%',
-    story: 'Son took the number seven shirt to Los Angeles in August 2025. He scored nine times in his first ten regular-season games in Major League Soccer.',
-    source: 'https://www.lafc.com/players/son-heung-min/stats/', link: 'MLS statistics',
+    club: 'Los Angeles FC', short: 'LAFC', years: 'From 2025',
+    thumb: 'lafc-174', focus: '50% 15%', image: 'freese', position: '40% 45%',
+    alt: 'Son closing in on New York City goalkeeper Matt Freese',
+    story: 'Son took the number seven shirt to Los Angeles in August 2025. His first goal for LAFC, a curling free kick against FC Dallas, won MLS Goal of the Year.',
+    competition: '2025 MLS regular season', matches: 10, goals: 9,
+    source: 'https://www.lafc.com/news/lafc-s-son-heung-min-wins-2025-at-t-mls-goal-of-the-year',
   },
   {
-    club: 'South Korea', years: 'From 2010', image: 'camera-korea', position: '50% 24%',
-    story: 'His senior international debut came in 2010. Eight years later he captained Korea to Asian Games gold. At the 2022 World Cup, a pass through the legs of a defender set up Hwang Hee-chan’s winner against Portugal.',
-    source: gold, link: 'Asian Games report',
+    club: 'South Korea', short: 'Korea', years: 'From 2010',
+    thumb: 'mexico', focus: '50% 20%', image: 'brasilia', position: '57% 45%',
+    alt: 'Supporters reaching over the barrier to embrace Son at the Olympics in Brasília',
+    story: 'Son made his senior debut in 2010. At the 2018 World Cup, he curled a shot past Mexico’s Guillermo Ochoa and scored again four days later in Korea’s win over Germany.',
+    competition: '2018 FIFA World Cup', matches: 3, goals: 2,
+    source: 'https://fbref.com/en/players/92e7e919/matchlogs/2018/c1/summary/Son-Heung-min-Match-Logs',
   },
 ]
 
 export const moments = [
+  {
+    title: 'Black & gold', place: 'Los Angeles', date: '6 August 2025', image: 'lafc-celebrate',
+    alt: 'Son celebrating with arms outstretched for Los Angeles FC', position: '45% 16%',
+    story: 'After 454 appearances and 173 goals for Spurs, Son crossed the Atlantic. Los Angeles FC introduced him as their new number seven on 6 August 2025.',
+    source: 'https://www.lafc.com/news/lafc-signs-global-football-icon-son-heung-min', link: 'LAFC announcement',
+  },
   {
     title: 'The trophy lift', place: 'Bilbao', date: '21 May 2025', image: 'mural',
     alt: 'A mural of Son lifting the Europa League trophy on a Tottenham street', position: '50% 40%',
@@ -38,14 +57,8 @@ export const moments = [
     source: spurs, link: 'Tottenham Hotspur',
   },
   {
-    title: 'Black & gold', place: 'Los Angeles', date: '6 August 2025', image: 'lafc-celebrate',
-    alt: 'Son celebrating with arms outstretched for Los Angeles FC', position: '45% 36%',
-    story: 'LAFC announced Son’s arrival from Tottenham. The shirt changed from white to black and gold. The number on his back stayed the same.',
-    source: 'https://www.lafc.com/news/lafc-signs-global-football-icon-son-heung-min', link: 'LAFC announcement',
-  },
-  {
     title: 'Golden Boot', place: 'Norwich', date: '22 May 2022', image: 'goldenboot',
-    alt: 'Son holding the Premier League Golden Boot', position: '50% 28%',
+    alt: 'Son holding the Premier League Golden Boot', position: '50% 12%',
     story: 'Two goals on the last day at Norwich brought Son level with Mohamed Salah on 23. They shared the Golden Boot, making Son the first Asian player to win the Premier League award.',
     source: 'https://www.tottenhamhotspur.com/news/990843/heung-min-son-makes-history-as-he-joins-our-list-of-golden-boot-winners',
     link: 'Spurs match story',
@@ -68,41 +81,16 @@ export const moments = [
     story: 'After 90 goalless minutes against Japan, Lee Seung-woo and Hwang Hee-chan struck in extra time. Captain Son and his teammates held on for a 2–1 win and an Asian Games gold medal.',
     source: gold, link: 'Final report',
   },
+  {
+    title: 'Stoppage time in Kazan', place: 'Kazan', date: '27 June 2018', image: 'kazan',
+    alt: 'Son chasing the ball against Germany at the 2018 World Cup', position: '50% 40%',
+    story: 'Germany sent goalkeeper Manuel Neuer upfield in search of an equaliser. Son chased a long ball into the empty half and rolled it into the net in the sixth minute of added time. Korea beat the defending world champions 2–0.',
+    source: 'https://www.fifa.com/en/articles/100-great-world-cup-moments-kazan-calamity-for-holders-germany-96',
+    link: 'FIFA match story',
+  },
 ]
 
-export interface ArchiveItem {
-  club: string
-  season: string
-  category: 'Club' | 'Korea' | 'Boots'
-  colors: [string, string, string]
-  pattern: 'classic' | 'fade' | 'pinstripe' | 'band' | 'boot'
-  story: string
-  number?: string
-}
-
-// A graphic interpretation of each colourway, not a replica kit catalogue.
-export const archiveItems: ArchiveItem[] = [
-  { club: 'Tottenham Hotspur', season: '2024–25', category: 'Club', colors: ['#fafafa','#112047','#112047'], pattern: 'band',
-    story: 'White with navy sleeves. The shirt Son wore on the night he lifted the Europa League trophy in Bilbao.' },
-  { club: 'South Korea', season: '2022', category: 'Korea', colors: ['#f12f2d','#191c2c','#172033'], pattern: 'classic',
-    story: 'Son played the World Cup in a protective face mask. His stoppage-time assist against Portugal helped Korea reach the last 16.' },
-  { club: 'Los Angeles FC', season: '2025', category: 'Club', colors: ['#191918','#c3a064','#dfbd79'], pattern: 'pinstripe',
-    story: 'Gold pinstripes on black marked the start of Son’s time in Major League Soccer. He kept the number he wore in London.' },
-  { club: 'X Crazyfast', season: '2023', category: 'Boots', colors: ['#ff7ebf','#3c47c4','#dffe48'], pattern: 'boot',
-    story: 'Son’s first signature adidas boots took their bright pink, blue and yellow colours from the city lights of South Korea.' },
-  { club: 'Tottenham Hotspur', season: '2021–22', category: 'Club', colors: ['#fff','#fafafa','#111c49'], pattern: 'classic',
-    story: 'An almost entirely white shirt for the season Son scored 23 league goals and shared the Golden Boot with Mohamed Salah.' },
-  { club: 'Tottenham Hotspur', season: '2018–19', category: 'Club', colors: ['#128d88','#142555','#fcfcf2'], pattern: 'fade',
-    story: 'The green third shirt from Tottenham’s run to the Champions League final. Son scored three times across the two quarter-final legs.' },
-  { club: 'South Korea', season: '2018', category: 'Korea', colors: ['#db1c35','#22315c','#fff'], pattern: 'classic',
-    story: 'The red of the national team. Son captained Korea to the gold medal in Indonesia after an extra-time win over Japan.' },
-  { club: 'Bayer Leverkusen', season: '2013–15', category: 'Club', colors: ['#191a1a','#e62636','#fff'], pattern: 'band',
-    story: 'Son wore seven at Leverkusen, playing Champions League football and scoring his first Bundesliga hat-trick against Hamburg.' },
-  { club: 'Hamburger SV', season: '2010–11', category: 'Club', colors: ['#fff','#1759a8','#121b29'], pattern: 'classic', number: '40',
-    story: 'Before the seven came the number 40. Son scored on his Bundesliga debut for Hamburg at 18.' },
-]
-
-export const galleryFilters = ['All', 'Spurs', 'LAFC', 'Korea', 'Portraits'] as const
+export const galleryFilters = ['All', 'Bundesliga', 'Spurs', 'LAFC', 'Korea', 'Portraits'] as const
 export type GalleryFilter = typeof galleryFilters[number]
 export interface Photo {
   image: string
@@ -112,24 +100,39 @@ export interface Photo {
   position?: string
 }
 export const photos: Photo[] = [
-  { image: 'lafc-197', title: 'Into space', category: 'LAFC', alt: 'Son sprinting with the ball for LAFC' },
-  { image: 'seoul-spurs', title: 'Seoul homecoming', category: 'Spurs', alt: 'Son greeting fans in Seoul in his Spurs kit' },
+  { image: 'new-york', title: 'Away in New York', category: 'LAFC', alt: 'Son getting to the ball ahead of Agustín Ojeda', position: '51% 45%' },
   { image: 'korea-camera-22', title: 'In the frame', category: 'Korea', alt: 'Son framing the camera with his hands in a red Korea shirt' },
+  { image: 'seoul-spurs', title: 'Seoul homecoming', category: 'Spurs', alt: 'Son greeting fans in Seoul in his Spurs kit' },
   { image: 'lafc-tunnel', title: 'The walk out', category: 'LAFC', alt: 'Gold number seven on Son’s back in the tunnel' },
+  { image: 'zenit', title: 'European nights', category: 'Bundesliga', alt: 'Son in Leverkusen red against Zenit', position: '50% 2%' },
+  { image: 'rostov', title: 'Korea v Mexico', category: 'Korea', alt: 'Son facing a Mexico defender in Rostov at the 2018 World Cup', position: '35% 35%' },
+  { image: 'league-cup', title: 'The League Cup', category: 'Spurs', alt: 'Son and Lisandro Martínez in the League Cup quarter-final' },
+  { image: 'open-training', title: 'Open training', category: 'Korea', alt: 'Son smiling at a Korea open training session' },
   { image: 'spurs-heart', title: 'For the fans', category: 'Spurs', alt: 'Son making a heart with his hands under the stadium lights' },
   { image: 'bfa-2023', title: 'The smile', category: 'Portraits', alt: 'Son smiling in a blue T-shirt' },
-  { image: 'lafc-106', title: 'Reading the game', category: 'LAFC', alt: 'Son facing a teammate on the field for LAFC', position: '68% 40%' },
+  { image: 'lafc-187', title: 'Under the lights', category: 'LAFC', alt: 'Son looking across the field in LAFC black and gold' },
+  { image: 'autographs', title: 'The Korea tour', category: 'Bundesliga', alt: 'Son signing autographs with his Leverkusen teammates in Korea' },
+  { image: 'asian-cup', title: 'The starting eleven', category: 'Korea', alt: 'South Korea lining up for the 2019 Asian Cup match against Bahrain', position: '50% 48%' },
+  { image: 'old-trafford', title: 'Seven and ten', category: 'Spurs', alt: 'Son walking towards Harry Kane and his teammates at Old Trafford' },
+  { image: 'lafc-ball', title: 'White and gold', category: 'LAFC', alt: 'Son holding the ball in LAFC’s white kit' },
   { image: 'korea-tunnel', title: 'Arrival', category: 'Korea', alt: 'Son in a black Korea team tracksuit' },
   { image: 'bfa-2022', title: 'Best Footballer in Asia', category: 'Spurs', alt: 'Son in white holding a football award' },
-  { image: 'lafc-ball', title: 'White and gold', category: 'LAFC', alt: 'Son holding the ball in LAFC’s white kit' },
-  { image: 'editorial-blue', title: 'At training', category: 'Korea', alt: 'Son in a Korea warm-up jacket at the edge of the pitch' },
-  { image: 'lafc-211', title: 'The away end', category: 'LAFC', alt: 'Son applauding the travelling supporters' },
-  { image: 'korea-2022', title: 'Home from Qatar', category: 'Portraits', alt: 'Son in a suit at a reception in South Korea' },
-  { image: 'lafc-187', title: 'Under the lights', category: 'LAFC', alt: 'Son looking across the field in LAFC black and gold' },
+  { image: 'lafc-197', title: 'Into space', category: 'LAFC', alt: 'Son sprinting with the ball for LAFC' },
+  { image: 'hospital', title: 'A shirt to keep', category: 'Bundesliga', alt: 'Son signing a young supporter’s white shirt during a hospital visit' },
+  { image: 'germany', title: 'Eyes up', category: 'Korea', alt: 'Son and a Germany player looking up during their World Cup match' },
+  { image: 'lafc-106', title: 'Reading the game', category: 'LAFC', alt: 'Son facing a teammate on the field for LAFC', position: '68% 40%' },
   { image: 'titan-2018', title: 'Hotspur Way', category: 'Spurs', alt: 'Son with an award above the training pitches at Tottenham' },
-  { image: 'lafc-12', title: 'Before kick-off', category: 'Portraits', alt: 'A portrait of Son on the pitch before a match' },
-  { image: 'lafc-138', title: 'Holding the line', category: 'LAFC', alt: 'Son watching for a pass at midfield', position: '45% 40%' },
   { image: 'korea-wc2018', title: 'International duty', category: 'Portraits', alt: 'Son smiling in a suit and team tie' },
+  { image: 'lafc-team', title: 'Arms wide', category: 'LAFC', alt: 'LAFC players celebrating in front of the goal in New York' },
+  { image: 'leverkusen-unveiling', title: 'At the BayArena', category: 'Bundesliga', alt: 'Son holding a Bayer Leverkusen shirt at the stadium' },
+  { image: 'editorial-blue', title: 'At training', category: 'Korea', alt: 'Son in a Korea warm-up jacket at the edge of the pitch' },
+  { image: 'lafc-12', title: 'Before kick-off', category: 'Portraits', alt: 'A portrait of Son on the pitch before a match' },
+  { image: 'warmup', title: 'In the warm-up', category: 'Korea', alt: 'Son warming up in a striped top and red shorts' },
+  { image: 'korea-2022', title: 'Home from Qatar', category: 'Portraits', alt: 'Son in a suit at a reception in South Korea' },
+  { image: 'spurs-huddle', title: 'Together at Old Trafford', category: 'Spurs', alt: 'A view from the stands of the Tottenham players gathering on the pitch', position: '55% 50%' },
+  { image: 'turf', title: 'A moment on the grass', category: 'LAFC', alt: 'Son sitting on the grass under the floodlights', position: '27% 50%' },
+  { image: 'lafc-138', title: 'Holding the line', category: 'LAFC', alt: 'Son watching for a pass at midfield', position: '45% 40%' },
+  { image: 'lafc-211', title: 'The away end', category: 'LAFC', alt: 'Son applauding the travelling supporters' },
 ]
 
 export function photoUrl(image: string) {

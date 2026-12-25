@@ -7,10 +7,12 @@ An independent fan portfolio by [Harman](https://github.com/Harmann60). The cove
 ## Explore the archive
 
 - Switch shirts on the cover with the arrows or a horizontal swipe. Select the portrait to open the full photograph.
-- Browse five career chapters, six match and transfer stories with links to the original reports, and a feature on Son’s fashion label.
-- Filter nine illustrated kits and boots. Open a shirt to switch between the front and back.
-- Read the photo journal by dragging, swiping or pressing the arrow keys. Switch to the contact sheet for direct access to all 18 photographs. Use Escape to close the viewer.
-- Write and remove personal memories in the fanbook. Entries use local storage on the current browser. There is no server, account, public feed or connection to the player.
+- Follow Son through Hamburg, Leverkusen, Tottenham, Los Angeles and South Korea. Each chapter pairs a photograph with match and goal totals for the named competition or season.
+- Open any of seven illustrated stories, from the 2018 World Cup in Kazan to the move to LAFC. Swipe or use the arrow keys to move between stories and follow the report links for more detail.
+- Filter 33 photographs by Bundesliga, Spurs, LAFC, Korea or Portraits. Select a photograph for a full-screen view, or switch to the page-turning journal. Press Escape to close the viewer.
+- Find Son’s fashion label under **Off the pitch** and photographer information under **Photo credits** in the footer.
+
+The site is a static React frontend. All photographs and fonts are served locally. It has no account system, database or submission forms.
 
 This is a fan project. It is unaffiliated with Son Heung-min, his clubs and the Korea Football Association.
 
@@ -31,16 +33,17 @@ Run `npm run build` to type-check the React components and generate the static s
 
 | Location | Purpose |
 | --- | --- |
-| [src/data/sonData.ts](src/data/sonData.ts) | Chapters, source links, shirt colours, photo captions and categories |
+| [src/data/sonData.ts](src/data/sonData.ts) | Chapters, records, source links, photo captions and categories |
+| [src/data/photoCredits.ts](src/data/photoCredits.ts) | Photographer attributions, file pages and licences |
 | [src/components/vectors/Portrait.tsx](src/components/vectors/Portrait.tsx) | SVG contours in the original photo coordinates. A replacement photo needs its own contour. |
 | [src/components/ui](src/components/ui) | Page geometry, pointer controls and journal styles |
-| [src/components/sections](src/components/sections) | Portfolio sections and the local fanbook |
+| [src/components/sections](src/components/sections) | Cover, career timeline, match stories, fashion feature and gallery |
 | [src/index.css](src/index.css) | Layout, typography, breakpoints and reduced motion |
 
 ## Credits
 
-- [Hamburg portrait by Crofab](https://commons.wikimedia.org/wiki/File:Son_Heung-Min.jpg), 9 November 2011, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The site uses the 960-pixel Wikimedia rendition with responsive framing.
+- [Wikimedia Commons photo credits](src/data/photoCredits.ts) lists the original file pages, photographers and licences for the Hamburg portrait and 22 additional photographs. These are Wikimedia renditions with responsive framing. The same information is available from the site footer.
 - Other photographs come from the existing project archive. Their rights remain with the respective photographers. Confirm the licence of each image before redistribution.
 - [Anton](public/fonts/anton-LICENSE.txt), [DM Sans](public/fonts/dmsans-LICENSE.txt) and [Noto Sans KR](public/fonts/notosanskr-LICENSE.txt) are self-hosted subsets under the SIL Open Font License. The Korean subset covers the player’s name.
-- The nickname lettering and kit studies are illustrations. The football stories link to reports from the Bundesliga, Tottenham Hotspur, LAFC, UEFA and FIFA.
+- The illustrated nickname lettering was drawn for this tribute. Sources for the stories and records include the Bundesliga, Premier League, Tottenham Hotspur, LAFC, FIFA, UEFA and FBref.
 - [Code licence](LICENSE) · MIT

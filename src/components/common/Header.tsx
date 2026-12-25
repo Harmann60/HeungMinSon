@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Instagram } from 'lucide-react'
 import { Dialog } from './Controls'
 
-export const nav = [
+const nav = [
   ['hero','Home'], ['career','Career'], ['on-pitch','Moments'],
-  ['archive','Collection'], ['off-pitch','Off pitch'], ['gallery','Gallery'], ['fanbook','Fanbook']
+  ['off-pitch','Off the pitch'], ['gallery','Gallery']
 ]
 
 export function Wordmark() {
@@ -32,8 +32,8 @@ export function Header() {
     }
   }, [])
 
-  function links(items: string[][]) {
-    return items.map(([id, name]) =>
+  function links() {
+    return nav.map(([id, name]) =>
       <a key={id} href={'#' + id} onClick={() => setOpen(false)}
         aria-current={active === id ? 'location' : undefined}>{name}</a>)
   }
@@ -42,7 +42,7 @@ export function Header() {
     <a className="skip" href="#career">Skip to career</a>
     <header className={raised ? 'raised' : ''}>
       <Wordmark/>
-      <nav aria-label="Main">{links(nav.filter(([id]) => id !== 'off-pitch' && id !== 'fanbook'))}</nav>
+      <nav aria-label="Main">{links()}</nav>
       <div className="actions">
         <a aria-label="Son on Instagram" href="https://www.instagram.com/hm_son7/" target="_blank" rel="noreferrer"><Instagram size={21} /></a>
         <button className="menu-trigger" onClick={() => setOpen(true)} aria-expanded={open} aria-haspopup="dialog">
@@ -52,7 +52,7 @@ export function Header() {
     </header>
     {open && <Dialog title="Navigation" className="menu" onClose={() => setOpen(false)}>
       <a href="#hero" className="wordmark" onClick={() => setOpen(false)}>SON<span>7</span></a>
-      <nav aria-label="All sections">{links(nav)}</nav>
+      <nav aria-label="All sections">{links()}</nav>
       <a className="outlink" href="https://www.instagram.com/hm_son7/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={19}/></a>
       <img src="/images/son/son-lafc-057.jpg" alt="Son in the black and gold LAFC shirt" />
     </Dialog>}
