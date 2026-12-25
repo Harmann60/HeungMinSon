@@ -3,7 +3,6 @@
 <h1 align="center">Heung-Min Son · 손흥민</h1>
 
 <p align="center">
-  An independent fan portfolio by <a href="https://github.com/Harmann60">Harman</a><br>
   <strong><a href="https://heung-min-son.vercel.app/">Live site</a></strong> &nbsp; · &nbsp;
   <a href="#run-locally">Run locally</a> &nbsp; · &nbsp;
   <a href="#edit-the-archive">Editing guide</a>
