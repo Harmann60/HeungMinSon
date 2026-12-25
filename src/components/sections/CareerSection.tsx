@@ -1,33 +1,47 @@
 import { useState } from 'react'
-import { ArrowUpRight, Minus, Plus } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { careerChapters, photoUrl } from '../../data/sonData'
+import { Arrows, useSwipe } from '../common/Controls'
 
 export function CareerSection() {
   const [selected, setSelected] = useState(2)
   const chapter = careerChapters[selected]
+  const move = (step: number) => setSelected(i => (i + step + careerChapters.length) % careerChapters.length)
+  const swipe = useSwipe(move)
 
   return (
     <section className="career night pad" id="career" aria-labelledby="career-heading">
-      <div className="career-photo">
-        <img key={chapter.image} loading="lazy" src={photoUrl(chapter.image)}
-          style={{objectPosition:chapter.position}} alt={'Son for ' + chapter.club}/>
-      </div>
-      <div>
+      <div className="section-top">
         <h2 id="career-heading">Career</h2>
-        {careerChapters.map(({club, years, story, source, link}, i) =>
-          <div key={club} className="chapter">
-            <h3><button aria-expanded={selected === i} aria-disabled={selected === i}
-              aria-controls={'chapter-' + i} onClick={() => setSelected(i)}>
-              <span>{club}</span><span>{years}</span>
-              {selected === i ? <Minus/> : <Plus/>}
-            </button></h3>
-            <div id={'chapter-' + i} hidden={selected !== i}>
-              <p>{story}</p>
-              <a href={source} target="_blank" rel="noreferrer" className="outlink">{link} <ArrowUpRight size={18}/></a>
-            </div>
-          </div>
+        <Arrows label="chapter" move={move}/>
+      </div>
+      <div className="timeline" role="group" aria-label="Career chapters">
+        {careerChapters.map(({club, short, years, thumb, focus}, i) =>
+          <button key={club} aria-pressed={selected === i} aria-controls="career-story"
+            aria-label={club + ', ' + years} onClick={() => setSelected(i)}>
+            <img loading="lazy" src={photoUrl(thumb)} style={{objectPosition: focus}} alt=""/>
+            <span>{short}</span>
+          </button>
         )}
       </div>
+      <article id="career-story" aria-live="polite" {...swipe}>
+        <div className="career-photo">
+          <img key={chapter.image} loading="lazy" src={photoUrl(chapter.image)}
+            style={{objectPosition:chapter.position}} alt={chapter.alt}/>
+        </div>
+        <div className="story" key={chapter.club}>
+          <span className="small">{chapter.years}</span>
+          <h3>{chapter.club}</h3>
+          <p>{chapter.story}</p>
+          <dl className="record" aria-label={chapter.competition}>
+            <div><dt>Matches</dt><dd>{chapter.matches}</dd></div>
+            <div><dt>Goals</dt><dd>{chapter.goals}</dd></div>
+          </dl>
+          <a href={chapter.source} target="_blank" rel="noreferrer" className="outlink">
+            {chapter.competition} <ArrowUpRight size={18}/>
+          </a>
+        </div>
+      </article>
     </section>
   )
 }
