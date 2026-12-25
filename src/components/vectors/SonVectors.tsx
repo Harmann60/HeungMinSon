@@ -1,129 +1,42 @@
-import React from 'react'
-
-interface VectorProps {
-  width?: string | number
-  height?: string | number
-  stroke?: string
-  fill?: string
-  className?: string
+/** Draw the title as one piece so its width and cap height can adapt independently. */
+export function PosterType() {
+  return (
+    <svg className="poster-type" aria-hidden="true" viewBox="0 0 1200 520" preserveAspectRatio="none" fill="currentColor">
+      <path d="M383 176H229V142C229 114 221 98 195 98C174 98 161 110 161 131C161 156 172 167 208 185L278 219C361 259 390 297 390 375C390 466 337 520 194 520C60 520 0 475 0 372V337H158V381C158 408 169 422 194 422C220 422 231 412 231 388C231 359 214 348 174 329L109 298C35 262 5 222 5 150C5 47 69 0 197 0C322 0 383 43 383 145Z" />
+      <path fillRule="evenodd" d="M400 164Q400 0 594 0Q788 0 788 164V356Q788 520 594 520Q400 520 400 356ZM560 140V380Q560 419 594 419Q628 419 628 380V140Q628 101 594 101Q560 101 560 140Z"/>
+      <path d="M805 512V8H966L1064 277L1057 8H1200V512H1045L941 240L948 512Z"/>
+    </svg>
+  )
 }
 
-/** Custom SON7 / HM7 kinetic monogram logo inspired by Lando Norris's geometric emblem */
-export const SonLogo: React.FC<VectorProps> = ({
-  width = 48,
-  height = 28,
-  fill = '#f8fafc',
-  className = '',
-}) => (
-  <svg
-    width={width}
-    height={height}
-    viewBox="0 0 120 56"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-label="SON 7 Logo"
-  >
-    {/* Stylized S + 7 interlocking kinetic mark */}
-    <path
-      d="M12 10H46L38 24H20L16 32H40L32 46H4L12 32H28L32 24H8L12 10Z"
-      fill={fill}
-    />
-    <path
-      d="M54 10H78L72 22L84 10H116L96 46H78L94 22H72L58 46H44L54 10Z"
-      fill="#38bdf8"
-    />
-  </svg>
-)
+// Brush lettering of the nickname, used as a marginal note on the poster.
+export function SonnyLettering() {
+  return (
+    <svg className="nickname" viewBox="0 0 342 158" fill="currentColor" aria-hidden="true">
+      <path d="M101 48C123 28 132 11 109 16C83 21 31 50 34 62C37 72 110 60 105 87C100 111 35 128 9 115C-2 109 2 99 23 93C34 90 52 89 58 91C28 96 16 103 18 105C27 110 86 97 92 86C96 79 38 83 25 74C3 59 44 24 85 10C129-6 148 17 114 44C108 48 105 50 101 48Z"/>
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+        <path strokeWidth="8.6" d="M133 74C129 61 104 88 111 96C119 105 144 72 138 67C129 61 129 89 157 73L146 96Q189 50 183 73C177 91 165 105 202 74L195 94Q238 48 230 74C218 111 238 84 257 69Q244 111 281 71C270 96 239 151 217 149C201 145 250 111 310 93"/>
+        <path strokeWidth="2" d="M123 45Q152 11 121 9M42 62Q171 70 28 116M257 81L265 66M278 85L291 62M192 88L214 69M312 94L330 89"/>
+      </g>
+      <path d="M38 145C95 118 226 109 340 110C266 115 162 121 64 147L76 141L38 149Z"/>
+    </svg>
+  )
+}
 
-/** Topographic / football pitch contour lines backdrop (matches Lando's Pattern SVG) */
-export const PitchPattern: React.FC<{ width?: string; height?: string; stroke?: string; className?: string }> = ({
-  width = '100%',
-  height = '100%',
-  stroke = '#1e293b',
-  className = '',
-}) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 1728 1000"
-    width={width}
-    height={height}
-    preserveAspectRatio="xMidYMid slice"
-    className={className}
-  >
-    <g fill="none" stroke={stroke} strokeWidth="1.2">
-      {/* Pitch perimeter & center circle contours */}
-      <rect x="120" y="80" width="1488" height="840" rx="24" />
-      <line x1="864" y1="80" x2="864" y2="920" />
-      <circle cx="864" cy="500" r="140" />
-      <circle cx="864" cy="500" r="220" strokeDasharray="8 8" />
-      <circle cx="864" cy="500" r="320" opacity="0.45" />
-      <path d="M120 260H330V740H120" />
-      <path d="M1608 260H1398V740H1608" />
-      <path d="M120 380H210V620H120" />
-      <path d="M1608 380H1518V620H1608" />
-      {/* Flowing topographic wave contours */}
-      <path d="M0 190C280 120 420 340 720 270C1020 200 1260 60 1728 210" opacity="0.5" />
-      <path d="M0 810C340 900 580 680 890 760C1200 840 1420 690 1728 790" opacity="0.5" />
-      <path d="M180 0C310 240 190 480 390 660C590 840 460 950 540 1000" opacity="0.35" />
-      <path d="M1540 0C1380 260 1510 470 1310 680C1110 890 1290 960 1190 1000" opacity="0.35" />
-    </g>
-  </svg>
-)
-
-/** Hand-drawn signature mark for Heung-Min Son ("HM Son #7") */
-export const SonSignature: React.FC<{ width?: string | number; height?: string | number; color?: string }> = ({
-  width = 240,
-  height = 100,
-  color = '#38bdf8',
-}) => (
-  <svg
-    width={width}
-    height={height}
-    viewBox="0 0 280 110"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-label="Heung-Min Son Signature"
-  >
-    <path
-      d="M28 74C22 52 46 22 68 20C82 18 72 48 56 58C42 66 78 44 96 36C106 31 102 62 92 70C108 56 126 32 142 30C150 29 144 58 136 66C150 54 170 30 184 34C194 37 174 68 188 66C202 64 222 24 246 18C234 40 218 68 206 90"
-      stroke={color}
-      strokeWidth="4.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M198 44L254 34"
-      stroke={color}
-      strokeWidth="4"
-      strokeLinecap="round"
-    />
-    <path
-      d="M44 88C98 76 168 74 238 82"
-      stroke={color}
-      strokeWidth="3"
-      strokeLinecap="round"
-      opacity="0.85"
-    />
-  </svg>
-)
-
-/** Wavy lime underline / strike-through for active menu items (matches Lando's MenuLine) */
-export const MenuLine: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <svg
-    width="100%"
-    height="100%"
-    viewBox="0 0 412 26"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    preserveAspectRatio="none"
-  >
-    <path
-      d="M0 13h73.539c5.858 0 11.47 2.35 15.58 6.525l8.565 5.2c4.1 2.4 11.48 2.4 15.58 0l72.678-11.725c6.045 0 11.82-2.503 15.954-6.914l6.485-3.5c4.1-2.2 11.8-2.2 15.955 0l76.752 10.414c6.3 0 12.3 2.9 16.806 7.88l4.362 3.24c4.5 2.5 11.5 2.5 16.807 0H412"
-      stroke="#38bdf8"
-      strokeWidth="5"
-      strokeLinecap="round"
-    />
-  </svg>
-)
+export function KoreaFlag() {
+  return (
+    <svg viewBox="-36 -24 72 48" width="30" role="img" aria-label="South Korea">
+      <path fill="white" d="M-36 -24h72v48h-72Z" />
+      <g transform="rotate(33.69)">
+        <circle r="12" fill="#cd2e3a" />
+        <path d="M-12 0a6 6 0 0 0 12 0a6 6 0 0 1 12 0a12 12 0 0 1-24 0" fill="#0047a0" />
+        <path stroke="#111" strokeWidth="2" d="M-19-9V9M-22-9V9M-25-9V9M19-9V9M22-9V9M25-9V9" />
+        <path stroke="white" d="M17 0h10"/>
+      </g>
+      <g transform="rotate(-33.69)">
+        <path stroke="#111" strokeWidth="2" d="M-19-9V9M-22-9V9M-25-9V9M19-9V9M22-9V9M25-9V9" />
+        <path stroke="white" d="M-23.5 0h3M17 0h3.5M23.5 0H27"/>
+      </g>
+    </svg>
+  )
+}
