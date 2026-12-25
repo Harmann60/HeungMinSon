@@ -1,74 +1,60 @@
-import React, { useEffect, useState } from 'react'
-import { SonLogo } from '../vectors/SonVectors'
-import { useMenuStore } from '../../store/useAppStore'
+import { useEffect, useState } from 'react'
+import { ArrowUpRight, Instagram } from 'lucide-react'
+import { Dialog } from './Controls'
 
-export const Header: React.FC = () => {
-  const { open, setOpen } = useMenuStore()
-  const [scrolled, setScrolled] = useState(false)
+export const nav = [
+  ['hero','Home'], ['career','Career'], ['on-pitch','Moments'],
+  ['archive','Collection'], ['off-pitch','Off pitch'], ['gallery','Gallery'], ['fanbook','Fanbook']
+]
+
+export function Wordmark() {
+  return <a className="wordmark" aria-label="Heung-Min Son home" href="#hero">SON<span>7</span></a>
+}
+
+export function Header() {
+  const [active, setActive] = useState('hero')
+  const [raised, setRaised] = useState(false)
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 40)
+    const sections = nav.map(([id]) => document.getElementById(id))
+    function sync() {
+      setRaised(window.scrollY > 35)
+      const visible = sections.filter(el => el && el.getBoundingClientRect().top <= window.innerHeight * .33)
+      setActive(visible.at(-1)?.id ?? 'hero')
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    sync()
+    window.addEventListener('scroll', sync, { passive: true })
+    window.addEventListener('resize', sync)
+    return () => {
+      window.removeEventListener('scroll', sync)
+      window.removeEventListener('resize', sync)
+    }
   }, [])
 
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-[200] px-5 md:px-8 py-4 transition-all duration-300 ${
-        scrolled && !open ? 'bg-black/75 backdrop-blur-md border-b border-white/10' : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-[1680px] mx-auto flex items-center justify-between">
-        <a
-          href="#hero"
-          onClick={() => setOpen(false)}
-          className="flex items-center gap-3 group"
-          aria-label="Back to top"
-        >
-          <SonLogo width={52} height={26} className="transition-transform duration-300 group-hover:scale-105" />
-          <div className="hidden sm:flex flex-col leading-none">
-            <span className="font-sans text-xs font-extrabold uppercase tracking-wider text-white">
-              Heung-Min Son
-            </span>
-            <span className="font-sans text-[10px] font-semibold uppercase tracking-widest text-default">
-              LAFC #7 · Korea Captain
-            </span>
-          </div>
-        </a>
+  function links(items: string[][]) {
+    return items.map(([id, name]) =>
+      <a key={id} href={'#' + id} onClick={() => setOpen(false)}
+        aria-current={active === id ? 'location' : undefined}>{name}</a>)
+  }
 
-        <div className="flex items-center gap-3">
-          <a
-            href="#on-pitch"
-            className="hidden md:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:border-default hover:bg-default hover:text-black transition-all duration-300 text-xs font-bold uppercase tracking-wider text-white"
-          >
-            <span className="w-2 h-2 rounded-full bg-default animate-pulse" />
-            2025 Europa Champion
-          </a>
-
-          <button
-            type="button"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            className="relative flex items-center gap-3 px-4 py-2.5 rounded-full bg-default text-black font-sans text-xs font-extrabold uppercase tracking-wider hover:scale-105 active:scale-95 transition-transform"
-          >
-            <span>{open ? 'Close' : 'Menu'}</span>
-            <div className="w-5 h-3.5 flex flex-col justify-between items-end">
-              <span
-                className={`block h-[2.5px] bg-black rounded-full transition-all duration-300 ${
-                  open ? 'w-5 rotate-45 translate-y-[6px]' : 'w-5'
-                }`}
-              />
-              <span
-                className={`block h-[2.5px] bg-black rounded-full transition-all duration-300 ${
-                  open ? 'w-5 -rotate-45 -translate-y-[6px]' : 'w-3.5'
-                }`}
-              />
-            </div>
-          </button>
-        </div>
+  return <>
+    <a className="skip" href="#career">Skip to career</a>
+    <header className={raised ? 'raised' : ''}>
+      <Wordmark/>
+      <nav aria-label="Main">{links(nav.filter(([id]) => id !== 'off-pitch' && id !== 'fanbook'))}</nav>
+      <div className="actions">
+        <a aria-label="Son on Instagram" href="https://www.instagram.com/hm_son7/" target="_blank" rel="noreferrer"><Instagram size={21} /></a>
+        <button className="menu-trigger" onClick={() => setOpen(true)} aria-expanded={open} aria-haspopup="dialog">
+          Menu <span aria-hidden="true"/>
+        </button>
       </div>
     </header>
-  )
+    {open && <Dialog title="Navigation" className="menu" onClose={() => setOpen(false)}>
+      <a href="#hero" className="wordmark" onClick={() => setOpen(false)}>SON<span>7</span></a>
+      <nav aria-label="All sections">{links(nav)}</nav>
+      <a className="outlink" href="https://www.instagram.com/hm_son7/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={19}/></a>
+      <img src="/images/son/son-lafc-057.jpg" alt="Son in the black and gold LAFC shirt" />
+    </Dialog>}
+  </>
 }
