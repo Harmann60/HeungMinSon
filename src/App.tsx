@@ -1,3 +1,4 @@
+import { NewsSection } from './components/sections/NewsSection'
 import { Header } from './components/common/Header'
 import { Footer } from './components/common/Footer'
 import { GallerySection } from './components/sections/GallerySection'
@@ -12,6 +13,7 @@ export default function App() {
     <main>
       <HeroSection />
       <CareerSection />
+      <NewsSection />
       <OnPitchSection />
       <OffPitchSection />
       <GallerySection />

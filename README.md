@@ -19,6 +19,7 @@ The archive opens with Son’s camera celebration. Swipe between his LAFC, South
 </p>
 
 - **Career** follows Son through Hamburg, Leverkusen, Tottenham, LAFC and South Korea. Each chapter pairs a photograph with the match and goal totals for a specific competition.
+- **News** links directly to dated reports from the club, the Korean FA and the press. The visible review date applies to the manually maintained snapshot.
 - **Moments** tells seven stories, from the stoppage-time goal in Kazan to the Europa League trophy lift in Bilbao. Follow the links to the original reports.
 - **Off the pitch** looks at the story behind Son’s fashion label, NOS7.
 - **Gallery** brings together 33 photographs in a filterable grid and a page-turning journal. Open a photo, then swipe or use the arrow keys to browse. Press `Esc` to close it.
@@ -49,7 +50,7 @@ The build type-checks the project and writes the site to `dist/`. Deploy that di
 
 | To change | Start here |
 | --- | --- |
-| Records, match stories, captions and filters | [sonData.ts](src/data/sonData.ts) |
+| Records, news, match stories, captions and filters | [sonData.ts](src/data/sonData.ts) |
 | Photographs and credits | [Image directory](public/images/son) and [photoCredits.ts](src/data/photoCredits.ts) |
 | Cover portraits and lettering | [Portrait.tsx](src/components/vectors/Portrait.tsx) and [SonVectors.tsx](src/components/vectors/SonVectors.tsx) |
 | Page turns, dragging and keyboard controls | [Journal carousel](src/components/ui/journal-spread-carousel.tsx) and [journal styles](src/components/ui/journal.css) |

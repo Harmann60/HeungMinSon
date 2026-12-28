@@ -1,6 +1,32 @@
-const bundesliga = 'https://www.bundesliga.com/en/bundesliga/news/heung-min-son-tottenham-spurs-leverkusen-hamburg-made-in-bundesliga-3293-2268'
+const bundesliga = 'https://datencenter.dfb.de/en/data-center/people/heung-min-son/player'
 const spurs = 'https://www.tottenhamhotspur.com/the-club/history/legends/heung-min-son'
 const gold = 'https://www.tottenhamhotspur.com/news/983012/its-gold-for-sonny'
+
+export const reviewedOn = '28 December 2026'
+
+// Dates refer to the linked publications, not necessarily the match dates.
+export const news = [
+  {
+    published: '2026-12-26', date: '26 Dec 2026', publisher: 'ChosunBiz',
+    title: 'Son finishes his second MLS season with 15 assists, up from three',
+    url: 'https://biz.chosun.com/en/en-sports/2026/12/26/VG3UHJ4IUJDBJDQAT25S427JZI/',
+  },
+  {
+    published: '2026-12-18', date: '18 Dec 2026', publisher: 'Reuters via The Star',
+    title: 'Robert Moreno confirms Son remains South Korea captain',
+    url: 'https://www.thestar.com.my/sport/football/2026/12/18/soccer-son-to-remain-south-korea-captain-says-coach-moreno',
+  },
+  {
+    published: '2026-12-04', date: '4 Dec 2026', publisher: 'LAFC',
+    title: 'LAFC names Son in its 2027 Sprint Season squad',
+    url: 'https://www.lafc.com/news/lafc-announces-roster-moves-ahead-of-2027-mls-sprint-season',
+  },
+  {
+    published: '2026-10-06', date: '6 Oct 2026', publisher: 'Korea FA',
+    title: 'Son breaks South Korea’s men’s scoring record against Uzbekistan',
+    url: 'https://www.kfa.or.kr/layer_popup/popup_live.php?act=news_tv_detail&div_code=news&idx=28357',
+  },
+]
 
 export const careerChapters = [
   {
@@ -29,17 +55,17 @@ export const careerChapters = [
     club: 'Los Angeles FC', short: 'LAFC', years: 'From 2025',
     thumb: 'lafc-174', focus: '50% 15%', image: 'freese', position: '40% 45%',
     alt: 'Son closing in on New York City goalkeeper Matt Freese',
-    story: 'Son took the number seven shirt to Los Angeles in August 2025. His first goal for LAFC, a curling free kick against FC Dallas, won MLS Goal of the Year.',
-    competition: '2025 MLS regular season', matches: 10, goals: 9,
-    source: 'https://www.lafc.com/news/lafc-s-son-heung-min-wins-2025-at-t-mls-goal-of-the-year',
+    story: 'Son scored nine goals and supplied three assists in ten regular-season games in 2025. In 2026 he made 31 appearances, scoring seven goals and setting up 15 more.',
+    competition: 'MLS regular seasons, 2025–26', matches: 41, goals: 16,
+    source: 'https://www.mlssoccer.com/players/son-heung-min/stats/',
   },
   {
     club: 'South Korea', short: 'Korea', years: 'From 2010',
     thumb: 'mexico', focus: '50% 20%', image: 'brasilia', position: '57% 45%',
     alt: 'Supporters reaching over the barrier to embrace Son at the Olympics in Brasília',
-    story: 'Son made his senior debut in 2010. At the 2018 World Cup, he curled a shot past Mexico’s Guillermo Ochoa and scored again four days later in Korea’s win over Germany.',
-    competition: '2018 FIFA World Cup', matches: 3, goals: 2,
-    source: 'https://fbref.com/en/players/92e7e919/matchlogs/2018/c1/summary/Son-Heung-min-Match-Logs',
+    story: 'Son made his senior debut against Syria in December 2010. On 6 October 2026, he scored against Uzbekistan to pass Cha Bum-kun as South Korea’s leading men’s goalscorer.',
+    competition: 'Senior internationals to 17 Nov 2026', matches: 153, goals: 59,
+    source: 'https://www.kfa.or.kr/archive/etc_record.php',
   },
 ]
 
@@ -47,7 +73,7 @@ export const moments = [
   {
     title: 'Black & gold', place: 'Los Angeles', date: '6 August 2025', image: 'lafc-celebrate',
     alt: 'Son celebrating with arms outstretched for Los Angeles FC', position: '45% 16%',
-    story: 'After 454 appearances and 173 goals for Spurs, Son crossed the Atlantic. Los Angeles FC introduced him as their new number seven on 6 August 2025.',
+    story: 'After 454 appearances and 173 goals in all competitions for Spurs, Son crossed the Atlantic. Los Angeles FC introduced him as their new number seven on 6 August 2025.',
     source: 'https://www.lafc.com/news/lafc-signs-global-football-icon-son-heung-min', link: 'LAFC announcement',
   },
   {
@@ -67,7 +93,7 @@ export const moments = [
     title: 'Twelve seconds', place: 'London', date: '7 December 2019', image: 'puskas',
     alt: 'Son racing through the Burnley defence', position: '66% 50%',
     story: 'The ball dropped to Son just outside his own box. Twelve seconds later, he had beaten the Burnley defence and slipped the ball past Nick Pope. The run won the 2020 FIFA Puskás Award.',
-    source: 'https://inside.fifa.com/en/news/son-covers-entire-pitch-for-solo-strike', link: 'FIFA goal story',
+    source: 'https://inside.fifa.com/news/son-covers-entire-pitch-for-solo-strike', link: 'FIFA goal story',
   },
   {
     title: 'The early double', place: 'Manchester', date: '17 April 2019', image: 'spurs-2017',

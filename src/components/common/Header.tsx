@@ -3,7 +3,7 @@ import { ArrowUpRight, Instagram } from 'lucide-react'
 import { Dialog } from './Controls'
 
 const nav = [
-  ['hero','Home'], ['career','Career'], ['on-pitch','Moments'],
+  ['hero','Home'], ['career','Career'], ['news','News'], ['on-pitch','Moments'],
   ['off-pitch','Off the pitch'], ['gallery','Gallery']
 ]
 
